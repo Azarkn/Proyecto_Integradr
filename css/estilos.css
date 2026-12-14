@@ -1,0 +1,45 @@
+:root {
+  --acento: #0F766E;
+  --fondo: #F8FAFC;
+  --texto: #1E293B;
+  --borde: #E2E8F0;
+  --exito: #15803D;
+  --error: #B91C1C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Inter, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+h1, .logo { font-family: Poppins, sans-serif; }
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  background: white;
+  border-bottom: 4px solid var(--acento);
+}
+.logo { font-size: 1.4rem; text-decoration: none; color: var(--texto); }
+.logo span { color: var(--acento); }
+nav { display: flex; gap: 18px; }
+nav a { color: var(--acento); font-weight: 600; text-decoration: none; }
+nav span { color: #64748B; }
+main { flex: 1; width: 100%; max-width: 800px; margin: 0 auto; padding: 32px 16px; }
+.tarjeta {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 28px;
+}
+.tarjeta p { margin-top: 16px; line-height: 1.5; }
+.mensaje { padding: 14px; border-left: 4px solid; }
+.exito { background: #F0FDF4; color: var(--exito); }
+.error { background: #FEF2F2; color: var(--error); }
+.pie { text-align: center; padding: 20px; background: var(--texto); color: white; font-size: .9rem; }
