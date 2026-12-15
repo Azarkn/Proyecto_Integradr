@@ -1,5 +1,4 @@
 <?php
-// Copia este archivo como conexion.php y pon tus datos. conexion.php NO se sube a Git.
 $servidor   = 'localhost';
 $usuario    = 'TU_USUARIO';
 $contrasena = 'TU_CONTRASENA';

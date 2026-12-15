@@ -1,5 +1,3 @@
--- En local, crea antes la base:  CREATE DATABASE cuentas_claras CHARACTER SET utf8mb4;
--- En DomCloud usa la base que te asigne el panel.
 
 CREATE TABLE IF NOT EXISTS usuarios (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

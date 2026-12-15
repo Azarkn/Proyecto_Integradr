@@ -43,3 +43,15 @@ main { flex: 1; width: 100%; max-width: 800px; margin: 0 auto; padding: 32px 16p
 .exito { background: #F0FDF4; color: var(--exito); }
 .error { background: #FEF2F2; color: var(--error); }
 .pie { text-align: center; padding: 20px; background: var(--texto); color: white; font-size: .9rem; }
+nav { flex-wrap: wrap; }
+label { display: block; margin-top: 14px; font-weight: 600; }
+input, select { display: block; width: 100%; padding: 10px; margin-top: 4px; border: 1px solid var(--borde); border-radius: 8px; font: inherit; }
+button, .boton { display: inline-block; margin-top: 10px; padding: 9px 16px; border: 0; border-radius: 8px; background: var(--acento); color: white; font: inherit; text-decoration: none; cursor: pointer; }
+.peligro { background: var(--error); }
+ul { list-style: none; margin-top: 16px; }
+li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--borde); }
+li button { margin-top: 0; }
+li input { display: inline-block; width: auto; }
+.ingreso { color: var(--exito); }
+.gasto { color: var(--error); }
+h2 { margin-top: 24px; font-size: 1.1rem; }

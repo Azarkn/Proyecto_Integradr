@@ -1,15 +1,23 @@
 <?php
-require 'conexion.php';
-
-// Cuenta las tablas de la base de datos actual
-$resultado = $conexion->query('SHOW TABLES');
-$total = $resultado->num_rows;
-
+require 'partes/sesion.php';
+$uid = guardia();
 require 'partes/cabecera.php';
 ?>
 <section class="tarjeta">
-  <h1>Cuentas Claras</h1>
-  <p>Registra tus ingresos y gastos para saber en qué se te va el dinero.</p>
-  <p class="mensaje exito">Conexión correcta. Número de tablas: <?= htmlspecialchars((string) $total) ?>.</p>
+  <h1>Mis movimientos</h1>
+  <p><a class="boton" href="movimiento.php">Nuevo movimiento</a></p>
+  <form id="filtros">
+    <label>Buscar <input name="q" placeholder="Descripción o categoría"></label>
+    <label>Mes <input type="month" name="mes"></label>
+    <label>Categoría
+      <select name="categoria"><option value="0">Todas</option>
+      <?php foreach (categorias($uid) as $c): ?>
+        <option value="<?= e($c['id']) ?>"><?= e($c['nombre']) ?></option>
+      <?php endforeach; ?>
+      </select>
+    </label>
+  </form>
+  <p id="estado">Cargando…</p>
+  <ul id="lista"></ul>
 </section>
 <?php require 'partes/pie.php'; ?>
