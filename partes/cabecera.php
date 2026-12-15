@@ -11,10 +11,15 @@
 <header class="cabecera">
   <a class="logo" href="index.php"><strong>Cuentas</strong><span>Claras</span></a>
   <nav>
-    <a href="index.php">Inicio</a>
-    <!-- Se vuelven enlaces cuando existan las páginas (Fase 4) -->
-    <span>Movimientos</span>
-    <span>Iniciar sesión</span>
+  <?php if (!empty($_SESSION['usuario_id'])): ?>
+    <a href="index.php">Movimientos</a><a href="categorias.php">Categorías</a>
+    <a href="resumen.php">Resumen</a><a href="salir.php">Salir</a>
+  <?php else: ?>
+    <a href="login.php">Iniciar sesión</a><a href="registro.php">Crear cuenta</a>
+  <?php endif; ?>
   </nav>
 </header>
 <main>
+<?php if (!empty($_SESSION['aviso'])): ?>
+  <p class="mensaje <?= e($_SESSION['aviso'][1]) ?>"><?= e($_SESSION['aviso'][0]) ?></p>
+  <?php unset($_SESSION['aviso']); endif; ?>
