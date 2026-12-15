@@ -1,0 +1,28 @@
+-- Datos de demostración. Importar UNA sola vez, después de db.sql.
+INSERT INTO usuarios (nombre, correo, password_hash) VALUES ('Ana López', 'ana@demo.mx', '$2y$10$SLQlKswcNvUT2gRtue3rUeqyDXN1nUmCiJ8yhkZpSoBToYPDopjsi');
+SET @u = LAST_INSERT_ID();
+INSERT INTO categorias (usuario_id, nombre) VALUES (@u, 'Comida');
+INSERT INTO categorias (usuario_id, nombre) VALUES (@u, 'Transporte');
+INSERT INTO categorias (usuario_id, nombre) VALUES (@u, 'Escuela');
+INSERT INTO categorias (usuario_id, nombre) VALUES (@u, 'Ocio');
+INSERT INTO categorias (usuario_id, nombre) VALUES (@u, 'Sueldo');
+INSERT INTO categorias (usuario_id, nombre) VALUES (@u, 'Otros');
+INSERT INTO movimientos (usuario_id, categoria_id, tipo, monto, fecha, descripcion) SELECT @u, id, 'ingreso', 4200, '2026-12-01', 'Quincena' FROM categorias WHERE usuario_id = @u AND nombre = 'Sueldo';
+INSERT INTO movimientos (usuario_id, categoria_id, tipo, monto, fecha, descripcion) SELECT @u, id, 'gasto', 85, '2026-12-02', 'Torta y agua' FROM categorias WHERE usuario_id = @u AND nombre = 'Comida';
+INSERT INTO movimientos (usuario_id, categoria_id, tipo, monto, fecha, descripcion) SELECT @u, id, 'gasto', 120, '2026-12-03', 'Recarga de camión' FROM categorias WHERE usuario_id = @u AND nombre = 'Transporte';
+INSERT INTO movimientos (usuario_id, categoria_id, tipo, monto, fecha, descripcion) SELECT @u, id, 'gasto', 260, '2026-12-05', 'Impresiones y copias' FROM categorias WHERE usuario_id = @u AND nombre = 'Escuela';
+INSERT INTO movimientos (usuario_id, categoria_id, tipo, monto, fecha, descripcion) SELECT @u, id, 'gasto', 180, '2026-12-07', 'Cine' FROM categorias WHERE usuario_id = @u AND nombre = 'Ocio';
+INSERT INTO movimientos (usuario_id, categoria_id, tipo, monto, fecha, descripcion) SELECT @u, id, 'gasto', 430, '2026-12-09', 'Despensa' FROM categorias WHERE usuario_id = @u AND nombre = 'Comida';
+INSERT INTO movimientos (usuario_id, categoria_id, tipo, monto, fecha, descripcion) SELECT @u, id, 'gasto', 200, '2026-12-11', 'Recarga de celular' FROM categorias WHERE usuario_id = @u AND nombre = 'Otros';
+INSERT INTO usuarios (nombre, correo, password_hash) VALUES ('Luis Ramírez', 'luis@demo.mx', '$2y$10$SLQlKswcNvUT2gRtue3rUeqyDXN1nUmCiJ8yhkZpSoBToYPDopjsi');
+SET @u = LAST_INSERT_ID();
+INSERT INTO categorias (usuario_id, nombre) VALUES (@u, 'Comida');
+INSERT INTO categorias (usuario_id, nombre) VALUES (@u, 'Transporte');
+INSERT INTO categorias (usuario_id, nombre) VALUES (@u, 'Escuela');
+INSERT INTO categorias (usuario_id, nombre) VALUES (@u, 'Ocio');
+INSERT INTO categorias (usuario_id, nombre) VALUES (@u, 'Sueldo');
+INSERT INTO categorias (usuario_id, nombre) VALUES (@u, 'Otros');
+INSERT INTO movimientos (usuario_id, categoria_id, tipo, monto, fecha, descripcion) SELECT @u, id, 'ingreso', 3000, '2026-12-01', 'Trabajo de fin de semana' FROM categorias WHERE usuario_id = @u AND nombre = 'Sueldo';
+INSERT INTO movimientos (usuario_id, categoria_id, tipo, monto, fecha, descripcion) SELECT @u, id, 'gasto', 95, '2026-12-04', 'Tacos' FROM categorias WHERE usuario_id = @u AND nombre = 'Comida';
+INSERT INTO movimientos (usuario_id, categoria_id, tipo, monto, fecha, descripcion) SELECT @u, id, 'gasto', 300, '2026-12-06', 'Gasolina de la moto' FROM categorias WHERE usuario_id = @u AND nombre = 'Transporte';
+INSERT INTO movimientos (usuario_id, categoria_id, tipo, monto, fecha, descripcion) SELECT @u, id, 'gasto', 150, '2026-12-12', 'Videojuego' FROM categorias WHERE usuario_id = @u AND nombre = 'Ocio';
