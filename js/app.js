@@ -19,11 +19,11 @@ if (filtros) {
       const datos = await res.json();
       if (miTurno !== turno) return; // ignora respuestas viejas
       lista.replaceChildren();
-      estado.textContent = datos.movimientos.length ? ''
+      estado.textContent = datos.movimientos.length ? `Mostrando ${datos.movimientos.length} de ${datos.total} movimientos.`
         : (Number(datos.total) ? 'Sin resultados para esa búsqueda.' : 'Aún no tienes movimientos. Registra el primero.');
       for (const m of datos.movimientos) {
         const li = document.createElement('li');
-        const info = crear('span', `${m.fecha} · ${m.categoria} · ${m.descripcion || ''}`);
+        const info = crear('span', `${m.tipo === 'gasto' ? 'Gasto' : 'Ingreso'} · ${m.fecha} · ${m.categoria} · ${m.descripcion || ''}`);
         const monto = crear('strong', (m.tipo === 'gasto' ? '-' : '+') + '$' + m.monto);
         monto.className = m.tipo;
         const editar = crear('a', 'Editar');
