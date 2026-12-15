@@ -30,6 +30,3 @@ PHP 8, MySQL (mysqli con consultas preparadas), HTML, CSS y JavaScript sin frame
 |---|---|
 | ana@demo.mx | Demo12345 |
 | luis@demo.mx | Demo12345 |
-
-## Cómo usé la IA
-Usé Claude en todas las fases: propuso el análisis y el modelo de datos, generó el código, preparó y ejecutó pruebas en local y mejoró la lista de movimientos después de que mi mamá probó la aplicación. Yo creé el repositorio, publiqué en DomCloud, configuré la base de datos y la conexión, y conseguí la prueba con usuario.
